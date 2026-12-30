@@ -1,0 +1,136 @@
+<!doctype html>
+2
+<html lang="fr">
+3
+<head>
+4
+<meta charset="utf-8">
+5
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+6
+<title>Une surprise pour toi 🎁</title>
+7
+<meta name="claude:search" content="A prank page: the visitor taps a gift box, then an animated hand gesture appears with a spoken Tunisian phrase. Bright, playful, with falling emojis.">
+8
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap" rel="stylesheet">
+9
+<style>
+10
+html,body{margin:0;height:100%;overflow:hidden}
+11
+
+
+body{background:#2b59ff;color:#fff;font-family:Lalezar,Impact,sans-serif;display:grid;place-items:center;text-align:center;transition:background .3s}
+12
+body.go{background:#ff2e63;animation:flash 1s steps(2) infinite}
+13
+@keyframes flash{50%{background:#7b2cff}}
+14
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:24px}
+15
+.box{display:block;font-size:min(40vw,200px);animation:wiggle 1s infinite}
+16
+.label{font-size:2rem}
+17
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+18
+#show{display:none}
+19
+.hand{font-size:min(55vw,300px);animation:pop .6s cubic-bezier(.2,2,.4,1),dance .5s .6s infinite alternate}
+20
+@keyframes pop{from{transform:scale(0) rotate(-360deg)}}
+21
+@keyframes dance{to{transform:translateY(-30px) rotate(12deg)}}
+22
+h1{font-size:min(17vw,110px);margin:0;text-shadow:5px 5px 0 #000}
+23
+.drop{position:fixed;top:-60px;font-size:40px;animation:fall linear infinite;pointer-events:none}
+24
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+25
+#again{font-size:1.5rem;text-decoration:underline}
+26
+</style>
+27
+</head>
+28
+<body>
+29
+<button id="open"><span class="box">🎁</span><span class="label">Clique pour ouvrir ta surprise</span></button>
+30
+<div id="show">
+31
+  <div class="hand">🖕</div>
+32
+  <h1 lang="ar" dir="rtl">يعطيك عصبة</h1>
+33
+  <h1>a3tek asba 😂</h1>
+34
+  <button id="again">Réécouter</button>
+35
+</div>
+36
+<script>
+37
+const $ = id => document.getElementById(id);
+38
+function speak(){
+39
+  if(!window.speechSynthesis) return;
+40
+  speechSynthesis.cancel();
+41
+  const ar = speechSynthesis.getVoices().find(v => v.lang.startsWith('ar'));
+42
+  const u = new SpeechSynthesisUtterance(ar ? 'يعطيك عَصْبة' : 'aatik asba');
+43
+  if(ar) u.voice = ar;
+44
+  u.lang = ar ? ar.lang : 'fr-FR';
+45
+  u.rate = .85;
+46
+  speechSynthesis.speak(u);
+47
+}
+48
+if(window.speechSynthesis) speechSynthesis.getVoices();
+49
+$('open').onclick = () => {
+50
+  $('open').style.display = 'none';
+51
+  $('show').style.display = 'block';
+52
+  document.body.classList.add('go');
+53
+  for(let i=0;i<25;i++){
+54
+    const d = document.createElement('span');
+55
+    d.className = 'drop';
+56
+    d.textContent = ['😂','🖕','🤣','🎉'][i%4];
+57
+    d.style.left = Math.random()*95+'%';
+58
+    d.style.animationDuration = 2+Math.random()*3+'s';
+59
+    d.style.animationDelay = Math.random()*2+'s';
+60
+    document.body.appendChild(d);
+61
+  }
+62
+  speak();
+63
+};
+64
+$('again').onclick = speak;
+65
+</script>
+66
+</body>
+67
+</html>
+68
